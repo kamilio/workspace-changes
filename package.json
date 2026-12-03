@@ -1,6 +1,6 @@
 {
 	"name": "@kamilio/workspace-changes",
-	"version": "0.1.0",
+	"version": "0.1.1",
 	"description": "Rust and WebAssembly change selection for JavaScript monorepos",
 	"license": "MIT",
 	"main": "./index.cjs",

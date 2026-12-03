@@ -1,0 +1,34 @@
+{
+	"repository": "pnpm/pnpm",
+	"commit": "26a60746fe22d4995f4bb71026dae7a7760a8ada",
+	"licensePath": "LICENSE",
+	"license": "The MIT License (MIT)\n\nCopyright (c) 2015-2016 Rico Sta. Cruz and other contributors\nCopyright (c) 2016-2026 Zoltan Kochan and other contributors\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n",
+	"selected": [
+		"pnpm/crates/deps-restorer/pnp-runtime/package.json",
+		"pnpm/esm-loader/package.json",
+		"pnpm/npm/get-pnpm/package.json",
+		"pnpm/npm/napi/package.json",
+		"pnpm/npm/pnpm/package.json",
+		"pnpm/tasks/ecosystem-e2e/webcontainer/package.json",
+		"pnpm/tasks/registry-mock/package.json",
+		"pnpm/test-oracles/package.json",
+		"pnpm/wasm/package.json",
+		"pnpr/npm/pnpr-ui/package.json",
+		"pnpr/npm/pnpr/package.json"
+	],
+	"files": {
+		"package.json": "{\"name\":\"monorepo-root\",\"devDependencies\":{\"@pnpm/eslint-config\":\"catalog:\",\"@pnpm/meta-updater\":\"catalog:\",\"@types/node\":\"catalog:\",\"cspell\":\"catalog:\",\"eslint\":\"catalog:\",\"eslint-plugin-regexp\":\"catalog:\",\"typescript\":\"catalog:\"}}",
+		"pnpm-workspace.yaml": "packages:\n  - pnpm/crates/deps-restorer/pnp-runtime\n  - pnpm/npm/get-pnpm\n  - pnpm/npm/napi\n  - pnpm/esm-loader\n  - pnpm/npm/pnpm\n  - pnpm/tasks/registry-mock\n  - pnpm/test-oracles\n  - pnpm/tasks/ecosystem-e2e/webcontainer\n  - pnpm/wasm\n  - pnpr/npm/pnpr\n  - pnpr/npm/pnpr-ui\n  - '!vendor/**'\n  - '!bench-work-env/**'\n  - '!**/example/**'\n  - '!**/test/**'\n\ninclude:\n  ./.config/pnpm/policies.yaml:\n    - auditConfig\n    - minimumReleaseAge\n    - minimumReleaseAgeExclude\n    - minimumReleaseAgeExcludePrune\n    - overrides\n    - packageExtensions\n    - permissions\n    - permissions.unused\n    - registries\n    - trustPolicy\n    - trustPolicyExclude\n    - trustPolicyExcludePrune\n    - trustPolicyIgnoreAfter\n    - warnUnusedOverrides\n  ./.config/pnpm/patches/patches.yaml:\n    - patchedDependencies\n    - patchesDir\n  ./.config/pnpm/catalog.yaml:\n    - catalogMode\n    - catalogPrune\n    - catalogs\n    - update\n  ./.config/pnpm/tasks.yaml:\n    - concurrencyGroups\n    - pipelines\n    - tasks\n\n# Native workspace release management (consumed by `pnpm change` / `pnpm version -r`).\nversioning:\n  # Groups that always release together at one shared version:\n  #   - the Rust CLI wrapper and its NAPI addon;\n  #   - the pnpr wrapper and the web UI it serves.\n  fixed:\n    - [ 'pnpm', '@pnpm/napi' ]\n    - [ '@pnpm/pnpr', '@pnpm/pnpr-ui' ]\n  lanes:\n    '@pnpm/pnpr': alpha\n    '@pnpm/pnpr-ui': alpha\n\ncargo:\n  enabled: true\n\nenablePrePostScripts: false\n\nengineStrict: false\n\ngitChecks: false\n\nlockfile:\n  format: v13\n  includeResolutionSettings: true\n\nnodeVersion: 22.13.0\n\npnpmfile: .config/pnpm/pnpmfile.cjs\n\npublishBranch: main\n\nresolutionMode: lowest-direct\n\nsavePrefix: ''\n\nvirtualStoreType: global\n\nautoDedupe: true\n",
+		"pnpm/crates/deps-restorer/pnp-runtime/package.json": "{\"name\":\"@pnpm-private/pnp-runtime\",\"devDependencies\":{\"@yarnpkg/pnp\":\"catalog:\",\"arg\":\"catalog:\",\"esbuild\":\"catalog:\"}}",
+		"pnpm/esm-loader/package.json": "{\"name\":\"@pnpm/esm-loader\",\"dependencies\":{\"enhanced-resolve\":\"catalog:\"},\"devDependencies\":{\"esbuild\":\"catalog:\"}}",
+		"pnpm/npm/get-pnpm/package.json": "{\"name\":\"get-pnpm\",\"dependencies\":{\"confbox\":\"catalog:get-pnpm\",\"picomatch\":\"catalog:get-pnpm\",\"semver\":\"catalog:get-pnpm\"},\"devDependencies\":{\"@types/node\":\"catalog:\",\"@types/picomatch\":\"catalog:\",\"@types/semver\":\"catalog:\",\"@typescript/native\":\"catalog:\"}}",
+		"pnpm/npm/napi/package.json": "{\"name\":\"@pnpm/napi\"}",
+		"pnpm/npm/pnpm/package.json": "{\"name\":\"pnpm\",\"dependencies\":{\"get-pnpm\":\"workspace:~\",\"node-gyp\":\"catalog:\"},\"devDependencies\":{\"nm-prune\":\"catalog:\"}}",
+		"pnpm/tasks/ecosystem-e2e/webcontainer/package.json": "{\"name\":\"@pnpm-private/ecosystem-e2e-webcontainer\",\"dependencies\":{\"@webcontainer/api\":\"catalog:\",\"playwright-core\":\"catalog:\"},\"devDependencies\":{\"@pnpm-private/ecosystem-e2e-webcontainer\":\"workspace:*\"}}",
+		"pnpm/tasks/registry-mock/package.json": "{\"name\":\"@pnpm-private/pacquet-registry-mock-launcher\",\"devDependencies\":{\"@pnpm-private/pacquet-registry-mock-launcher\":\"workspace:*\"}}",
+		"pnpm/test-oracles/package.json": "{\"name\":\"@pnpm-private/test-oracles\",\"devDependencies\":{\"@pnpm/fs.packlist\":\"1100.0.15\",\"ci-info\":\"catalog:\",\"npm-packlist\":\"catalog:\",\"pnpm-v11\":\"npm:pnpm@11.29.0\"}}",
+		"pnpm/wasm/package.json": "{\"name\":\"@pnpm-private/wasm-runtime\",\"dependencies\":{\"@emnapi/wasi-threads\":\"catalog:\",\"@tybys/wasm-util\":\"catalog:\",\"@yarnpkg/parsers\":\"catalog:\",\"@yarnpkg/shell\":\"catalog:\"},\"devDependencies\":{\"@pnpm-private/wasm-runtime\":\"workspace:*\"}}",
+		"pnpr/npm/pnpr-ui/package.json": "{\"name\":\"@pnpm/pnpr-ui\"}",
+		"pnpr/npm/pnpr/package.json": "{\"name\":\"@pnpm/pnpr\"}"
+	}
+}

@@ -1,0 +1,95 @@
+name: Test and publish
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      TMPDIR: ${{ github.workspace }}/.work
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - run: mkdir -p "$TMPDIR"
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: "22"
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2
+        with:
+          bun-version: "1.4.2"
+      - run: |
+          rustup toolchain install 1.99.0 --profile minimal --component clippy,rustfmt --target wasm32-unknown-unknown
+          rustup override set 1.99.0
+          cargo install wasm-bindgen-cli --version 0.2.130 --locked
+      - run: |
+          npm ci --ignore-scripts
+          cargo fmt --all --check
+          cargo clippy --locked --all-targets -- -D warnings
+          npm run build
+          npm test
+          npm run test:bun
+          npm pack --pack-destination .work
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: npm-package
+          path: .work/*.tgz
+          if-no-files-found: error
+
+  runtime:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    strategy:
+      matrix:
+        node: ["20", "22", "24", "26"]
+    steps:
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: ${{ matrix.node }}
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: npm-package
+          path: .work
+      - run: |
+          npm install --offline --ignore-scripts --no-audit --no-fund ./.work/*.tgz
+          node -e "const {select}=require('@kamilio/workspace-changes'); const head={files:{'package.json':'{}'}}; if(!select({head,changedFiles:[]})['.'].deploy) process.exit(1)"
+          node --input-type=module -e "import {select} from '@kamilio/workspace-changes'; const head={files:{'package.json':'{}'}}; if(!select({head,changedFiles:[]})['.'].deploy) process.exit(1)"
+
+  publish:
+    needs: [build, runtime]
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: "22"
+          registry-url: https://npm.pkg.github.com
+          scope: "@kamilio"
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: npm-package
+          path: .work
+      - name: Publish the tested tarball and verify registry installation
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          tar -xOf .work/*.tgz package/package.json > .work/package.json
+          version=$(node -p 'require("./.work/package.json").version')
+          test "$GITHUB_REF_NAME" = "v$version"
+          npm publish .work/*.tgz --access public
+          npm install --ignore-scripts --no-audit --no-fund "@kamilio/workspace-changes@$version"
+          node -e "const {select}=require('@kamilio/workspace-changes'); const head={files:{'package.json':'{}'}}; if(!select({head,changedFiles:[]})['.'].deploy) process.exit(1)"

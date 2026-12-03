@@ -1,0 +1,42 @@
+{
+	"name": "@kamilio/workspace-changes",
+	"version": "0.1.0",
+	"description": "Rust and WebAssembly change selection for JavaScript monorepos",
+	"license": "MIT",
+	"main": "./index.cjs",
+	"types": "./index.d.ts",
+	"exports": {
+		".": {
+			"types": "./index.d.ts",
+			"default": "./index.cjs"
+		}
+	},
+	"files": [
+		"dist",
+		"index.cjs",
+		"index.d.ts",
+		"LICENSE"
+	],
+	"engines": {
+		"node": ">=20"
+	},
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/kamilio/workspace-changes.git"
+	},
+	"publishConfig": {
+		"registry": "https://npm.pkg.github.com"
+	},
+	"scripts": {
+		"build": "node scripts/build.mjs",
+		"test": "cargo test --locked && node --test tests/*.test.mjs",
+		"test:corpus": "node --test tests/corpus.test.mjs",
+		"test:bun": "bun test --timeout 30000 tests/*.test.mjs",
+		"fixtures": "node scripts/fixtures.mjs",
+		"prepublishOnly": "npm run build && npm test"
+	},
+	"devDependencies": {
+		"minimatch": "11.0.10",
+		"yaml": "2.8.3"
+	}
+}
